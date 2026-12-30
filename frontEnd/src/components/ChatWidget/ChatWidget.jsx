@@ -169,10 +169,7 @@ export default function ChatWidget() {
     if (text.length < MIN_MESSAGE_CHARS || busy) return;
 
     if (!retry) {
-      setMessages((previous) => [
-        ...previous,
-        { role: "user", content: text },
-      ]);
+      setMessages((previous) => [...previous, { role: "user", content: text }]);
     }
     setInput("");
     setBusy(true);

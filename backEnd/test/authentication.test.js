@@ -26,7 +26,10 @@ function base64url(value) {
 
 describe("authenticateUser (checking the login cookie)", () => {
   test("should let the request through and attach the user when the token is valid", () => {
-    const token = jwt.sign(user, SECRET, { algorithm: "HS256", expiresIn: "1h" });
+    const token = jwt.sign(user, SECRET, {
+      algorithm: "HS256",
+      expiresIn: "1h",
+    });
     const result = runWithToken(token);
     assert.equal(result.error, null);
     assert.equal(result.calledNext, true);
@@ -51,14 +54,19 @@ describe("authenticateUser (checking the login cookie)", () => {
   });
 
   test("should reject a token signed with a different secret", () => {
-    const token = jwt.sign(user, "someone-elses-secret", { algorithm: "HS256" });
+    const token = jwt.sign(user, "someone-elses-secret", {
+      algorithm: "HS256",
+    });
     const result = runWithToken(token);
     assert.equal(result.error.statusCode, 401);
     assert.equal(result.error.message, "Authentication invalid");
   });
 
   test("should reject a token whose payload was edited after signing", () => {
-    const token = jwt.sign(user, SECRET, { algorithm: "HS256", expiresIn: "1h" });
+    const token = jwt.sign(user, SECRET, {
+      algorithm: "HS256",
+      expiresIn: "1h",
+    });
     const [header, , signature] = token.split(".");
     const forged = `${header}.${base64url({ ...user, id: 1 })}.${signature}`;
     const result = runWithToken(forged);
@@ -66,7 +74,7 @@ describe("authenticateUser (checking the login cookie)", () => {
     assert.equal(result.calledNext, false);
   });
 
-  test("should reject an unsigned token that uses the \"none\" algorithm", () => {
+  test('should reject an unsigned token that uses the "none" algorithm', () => {
     const unsigned = `${base64url({ alg: "none", typ: "JWT" })}.${base64url(user)}.`;
     const result = runWithToken(unsigned);
     assert.equal(result.error.statusCode, 401);

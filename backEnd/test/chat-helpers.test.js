@@ -30,7 +30,10 @@ describe("smallTalkReply (answers greetings without calling Gemini)", () => {
 
   test("should not treat a real question as small talk, even when it starts with a greeting", () => {
     assert.equal(smallTalkReply("How does JWT login work?"), null);
-    assert.equal(smallTalkReply("hi, how do I connect MySQL to Express?"), null);
+    assert.equal(
+      smallTalkReply("hi, how do I connect MySQL to Express?"),
+      null,
+    );
   });
 
   test("should include the user's first name in the reply when a name is given", () => {
@@ -68,8 +71,16 @@ describe("extractKeywords (keyword fallback search)", () => {
 
 describe("pickBestCandidates", () => {
   test("should mix threads and PDF chunks, sort by best score and keep at most 5", () => {
-    const threads = [0.7, 0.9, 0.65].map((score, i) => ({ kind: "thread", id: i, score }));
-    const chunks = [0.8, 0.95, 0.6, 0.75].map((score, i) => ({ kind: "document", id: i, score }));
+    const threads = [0.7, 0.9, 0.65].map((score, i) => ({
+      kind: "thread",
+      id: i,
+      score,
+    }));
+    const chunks = [0.8, 0.95, 0.6, 0.75].map((score, i) => ({
+      kind: "document",
+      id: i,
+      score,
+    }));
     const best = pickBestCandidates(threads, chunks);
     assert.deepEqual(
       best.map((c) => c.score),
@@ -80,15 +91,20 @@ describe("pickBestCandidates", () => {
 
 describe("buildThreadText (what Gemini sees about a thread)", () => {
   test("should say there are no answers yet when the question has none", () => {
-    const text = buildThreadText({ content: "How do I hash passwords?", answers: [] });
+    const text = buildThreadText({
+      content: "How do I hash passwords?",
+      answers: [],
+    });
     assert.match(text, /Question: How do I hash passwords\?/);
     assert.match(text, /no answers yet/);
   });
 
-  test("should include the answers and cut the text to 3000 characters plus \"...\" when it is too long", () => {
+  test('should include the answers and cut the text to 3000 characters plus "..." when it is too long', () => {
     const text = buildThreadText({
       content: "Q".repeat(5000),
-      answers: Array.from({ length: 20 }, () => ({ content: "A".repeat(5000) })),
+      answers: Array.from({ length: 20 }, () => ({
+        content: "A".repeat(5000),
+      })),
     });
     assert.match(text, /Answer: /);
     // cut() keeps 3000 characters and adds "..." so Gemini can tell the

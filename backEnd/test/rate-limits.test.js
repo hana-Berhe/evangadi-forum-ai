@@ -8,7 +8,12 @@ import { createUserRateLimit } from "../src/middleware/user-rate-limit.js";
 // Resolves to 200 when the request is let through, or the error's status.
 const call = (middleware, req) =>
   new Promise((resolve) => {
-    const res = { headers: {}, set(name, value) { this.headers[name] = value; } };
+    const res = {
+      headers: {},
+      set(name, value) {
+        this.headers[name] = value;
+      },
+    };
     middleware(req, res, (error) =>
       resolve({
         status: error ? error.statusCode : 200,
@@ -64,7 +69,8 @@ describe("createUserRateLimit (AI and chat, per user)", () => {
   test("should allow `max` requests per user, then block the next one with 429", async () => {
     const limit = createUserRateLimit({ max: 3, what: "AI requests" });
     const req = { user: { id: 1 } };
-    for (let i = 0; i < 3; i += 1) assert.equal((await call(limit, req)).status, 200);
+    for (let i = 0; i < 3; i += 1)
+      assert.equal((await call(limit, req)).status, 200);
     const blocked = await call(limit, req);
     assert.equal(blocked.status, 429);
     assert.match(blocked.message, /Too many AI requests/);

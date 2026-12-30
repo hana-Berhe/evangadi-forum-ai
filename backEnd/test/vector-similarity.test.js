@@ -20,6 +20,9 @@ describe("calculateCosineSimilarity", () => {
   });
 
   test("should throw when the two vectors have different lengths", () => {
-    assert.throws(() => calculateCosineSimilarity([1, 2], [1, 2, 3]), /same length/);
+    assert.throws(
+      () => calculateCosineSimilarity([1, 2], [1, 2, 3]),
+      /same length/,
+    );
   });
 });

@@ -20,7 +20,6 @@ import avatar1 from "../../assets/avatar1.png";
 import avatar2 from "../../assets/avatar2.png";
 import avatar3 from "../../assets/avatar3.png";
 
-
 const REGISTER_SUCCESS_DELAY_MS = 1500;
 
 export default function Auth() {
@@ -34,7 +33,6 @@ export default function Auth() {
 
   const navigate = useNavigate();
   const location = useLocation();
-
 
   const redirectTo = location.state?.from?.pathname || "/dashboard";
 
@@ -53,11 +51,9 @@ export default function Auth() {
   const [success, setSuccess] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-
   const switchTimer = useRef(null);
 
   useEffect(() => () => clearTimeout(switchTimer.current), []);
-
 
   if (isCheckingSession) {
     return null;
@@ -74,7 +70,6 @@ export default function Auth() {
       ...current,
       [name]: value,
     }));
-
 
     setErrors((current) => ({
       ...current,
@@ -170,7 +165,6 @@ export default function Auth() {
           email: form.email.trim(),
           password: form.password,
         });
-
 
         setSuccess("Registration successful! Please log in.");
 

@@ -42,7 +42,6 @@ export default function Dashboard() {
   // Totals for the whole forum, sent by the API with the first feed page.
   const [forumStats, setForumStats] = useState(null);
 
-
   const requestIdRef = useRef(0);
 
   const lastSearchKeyRef = useRef("");

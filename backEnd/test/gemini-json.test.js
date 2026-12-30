@@ -49,7 +49,10 @@ describe("parseJsonObject (reading Gemini's JSON replies)", () => {
   test("should return null instead of cutting a reply that broke in the middle of the text", () => {
     // A quote in the junk means the text itself is broken; showing half an
     // answer would be worse than showing none.
-    assert.equal(parseJsonObject('{"answer":"Use JWT.","note":"unfinish'), null);
+    assert.equal(
+      parseJsonObject('{"answer":"Use JWT.","note":"unfinish'),
+      null,
+    );
   });
 
   test("should return null for plain text, arrays and empty input", () => {

@@ -18,7 +18,6 @@ const getTagEmbeddingTexts = () =>
 const initializeQuestionTagEmbeddings = async () => {
   if (tagEmbeddings) return tagEmbeddings;
   if (!tagEmbeddingsPromise) {
-
     tagEmbeddingsPromise = generateEmbeddingsBatch(getTagEmbeddingTexts(), {
       taskType: "RETRIEVAL_QUERY",
     })
