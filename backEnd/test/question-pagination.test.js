@@ -49,7 +49,8 @@ describe("question cursors (where the next page starts)", () => {
   test("should reject a cursor that is not valid JSON with 400 Bad Request", () => {
     assert.throws(
       () => decodeQuestionCursor("hello"),
-      (error) => error.statusCode === 400 && /Invalid cursor/.test(error.message),
+      (error) =>
+        error.statusCode === 400 && /Invalid cursor/.test(error.message),
     );
   });
 

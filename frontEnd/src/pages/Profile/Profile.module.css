@@ -89,11 +89,17 @@
   border-radius: 10px;
   font-weight: 700;
   padding: 10px 18px;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
 }
 
 .primaryButton {
-  background: linear-gradient(135deg, var(--orange, #ff6b00), var(--orange-dark, #e55300));
+  background: linear-gradient(
+    135deg,
+    var(--orange, #ff6b00),
+    var(--orange-dark, #e55300)
+  );
   color: white;
 }
 

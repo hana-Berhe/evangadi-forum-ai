@@ -1,5 +1,3 @@
-
-
 process.env.GEMINI_API_KEY = "test-key-not-real";
 process.env.RAG_CHUNK_CHARS = "1000";
 process.env.RAG_CHUNK_OVERLAP = "150";

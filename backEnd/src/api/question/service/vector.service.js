@@ -7,7 +7,6 @@ const GEMINI_EMBEDDING_MODEL =
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
-
 const RECOMMEND_THRESHOLD = Number(process.env.RECOMMEND_THRESHOLD) || 0.62;
 const RELATED_THRESHOLD = Number(process.env.RELATED_THRESHOLD) || 0.75;
 const RECOMMEND_K = Number(process.env.RECOMMEND_K) || 5;
@@ -22,7 +21,6 @@ function normalizeWhitespace(value) {
 
 // Long pasted code adds noise, and the key part of a question is at the top.
 const MAX_EMBEDDING_CONTENT_CHARS = 2000;
-
 
 function normalizeQuestionText({ title, content }) {
   const cleanTitle = normalizeWhitespace(`${title || ""}`.normalize("NFKC"));

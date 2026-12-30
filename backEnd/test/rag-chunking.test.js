@@ -28,7 +28,10 @@ describe("chunkTextWithOverlap", () => {
     const chunks = chunkTextWithOverlap(words(1000)); // about 7,900 chars
     assert.ok(chunks.length > 1, "expected more than one chunk");
     for (const chunk of chunks) {
-      assert.ok(chunk.content.length <= 1000, `chunk too long: ${chunk.content.length}`);
+      assert.ok(
+        chunk.content.length <= 1000,
+        `chunk too long: ${chunk.content.length}`,
+      );
     }
   });
 

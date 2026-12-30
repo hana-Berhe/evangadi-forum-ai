@@ -20,7 +20,6 @@ const ai = new GoogleGenAI({
   httpOptions: { timeout: GEMINI_TEXT_TIMEOUT_MS },
 });
 
-
 const MAX_JUNK_CHARS = 40;
 
 const asObject = (v) =>
@@ -63,7 +62,6 @@ function parseWithoutTrailingJunk(text) {
   }
 }
 
-
 function parseJsonObject(raw) {
   if (!raw || typeof raw !== "string") return null;
   let t = raw.trim();
@@ -84,7 +82,6 @@ function parseJsonObject(raw) {
     return repaired;
   }
 }
-
 
 async function fetchGeminiJson(userPrompt) {
   for (let attempt = 1; ; attempt += 1) {
@@ -107,7 +104,6 @@ async function fetchGeminiJson(userPrompt) {
   }
 }
 
-
 async function askGemini({ label, unavailable, prompt, read }) {
   try {
     return read(await fetchGeminiJson(prompt));
@@ -116,7 +112,6 @@ async function askGemini({ label, unavailable, prompt, read }) {
     throw new ServiceUnavailableError(unavailable);
   }
 }
-
 
 function readAnswer(parsed) {
   const answer = typeof parsed?.answer === "string" ? parsed.answer.trim() : "";

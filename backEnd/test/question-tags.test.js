@@ -47,7 +47,10 @@ describe("selectQuestionTag", () => {
 
   test("should throw when the question embedding is empty or contains NaN", () => {
     assert.throws(() => selectQuestionTag([], fakeTagEmbeddings), /invalid/);
-    assert.throws(() => selectQuestionTag([1, NaN], fakeTagEmbeddings), /invalid/);
+    assert.throws(
+      () => selectQuestionTag([1, NaN], fakeTagEmbeddings),
+      /invalid/,
+    );
   });
 
   test("should throw when the list of tag embeddings is incomplete", () => {

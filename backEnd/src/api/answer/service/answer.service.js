@@ -120,7 +120,6 @@ const getAnswersService = async ({ questionId, sortBy = "newest" }) => {
   };
 };
 
-
 const updateAnswerService = async ({ answerId, userId, content }) => {
   const result = await safeExecute(
     "UPDATE answers SET content = ? WHERE answer_id = ? AND user_id = ?",

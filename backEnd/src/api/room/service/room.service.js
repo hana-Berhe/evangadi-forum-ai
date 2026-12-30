@@ -1,9 +1,5 @@
-
-
 import { safeExecute } from "../../../../schema/db.config.js";
 import { NotFoundError } from "../../../utility/errors/errors.js";
-
-
 
 const ROOM_SELECT = `
   SELECT

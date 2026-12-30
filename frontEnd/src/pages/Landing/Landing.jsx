@@ -16,7 +16,6 @@ import btn from "../../styles/buttons.module.css";
 import styles from "./Landing.module.css";
 import ui from "../../styles/pageStates.module.css";
 
-
 const reveal = {
   initial: { opacity: 0, y: 18 },
   whileInView: { opacity: 1, y: 0 },

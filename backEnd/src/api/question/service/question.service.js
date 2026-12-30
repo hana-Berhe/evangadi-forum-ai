@@ -467,7 +467,6 @@ const updateQuestionService = async ({
     [title, content, contentChanged ? null : question.tag, question.id],
   );
 
-
   if (contentChanged) {
     const sourceText = normalizeQuestionText({ title, content });
     let embedding;

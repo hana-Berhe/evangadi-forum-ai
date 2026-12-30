@@ -11,9 +11,8 @@ import btn from "../../styles/buttons.module.css";
 import ui from "../../styles/pageStates.module.css";
 
 export default function Questions() {
-
   const [searchParams] = useSearchParams();
- 
+
   const search = searchParams.get("search") || "";
 
   const [questions, setQuestions] = useState([]);

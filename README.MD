@@ -1,5 +1,7 @@
 # Evangadi Forum
 
+[![CI](https://github.com/hana-Berhe/evangadi-forum-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/hana-Berhe/evangadi-forum-ai/actions/workflows/ci.yml)
+
 ## 🌐 Live demo
 
 **Website:** https://evangadi-forum-xi-jade.vercel.app
@@ -9,9 +11,6 @@ Create your own account, or log in with a sample learner:
 | Email                   | Password      |
 | ----------------------- | ------------- |
 | `sara.seed@example.com` | `Evangadi123` |
-
-> The backend runs on a free server that sleeps after 15 minutes without
-> visitors. The first request after that can take up to 50 seconds.
 
 ### How it is deployed
 
@@ -24,10 +23,34 @@ Create your own account, or log in with a sample learner:
 
 Profile photos are stored in MySQL, so they survive server restarts.
 
+## Design notes
+
+- **Vectors live in MySQL.** Question and chunk embeddings are stored as JSON
+  columns and scored with cosine similarity in Node. That is a deliberate
+  choice for a forum of this size: no extra service to run, and the whole
+  search is one query plus a loop. Past roughly 50,000 embeddings the loop
+  becomes the bottleneck and a vector index (pgvector, or a hosted store)
+  replaces it behind the same `vector.service.js` functions.
+- **Answers are grounded or hidden.** The chat assistant and the PDF
+  assistant answer only from retrieved text, cite sources as `[n]`, and an
+  answer that cites nothing is not shown.
+- **Two privacy locks on PDFs.** Both the vector search and the text loading
+  filter by `user_id`, so one missed filter cannot leak another user's document.
+- **Review history.** [`INSTRUCTOR_REVIEW.md`](./INSTRUCTOR_REVIEW.md) answers
+  each point of the course code review and names the change made for each.
+
+### Production notes
+
+The backend runs on Render's free tier, which sleeps after 15 minutes
+without visitors; the first request after that can take up to 50 seconds.
+A paid instance, or a small VM with a process manager, removes the cold
+start. Everything else (TLS to the database, CORS allow-list, proxy-aware
+rate limiting) is already configured for a real deployment.
+
 ## ✅ Running the tests
 
 ```bash
-cd backEnd && npm test    # 52 tests: chunking, AI JSON parsing, rate limits, tags, avatar checks
+cd backEnd && npm test    # 84 tests: chunking, AI JSON parsing, rate limits, tags, avatar checks
 cd frontEnd && npm test   # 17 tests: Markdown rendering and safety, API address handling
 ```
 

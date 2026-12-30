@@ -18,7 +18,10 @@ describe("detectImageType (only real images become avatars)", () => {
   });
 
   test("should reject an HTML page that was renamed to .png", () => {
-    assert.equal(detectImageType(ascii("<html><script>alert(1)</script>")), null);
+    assert.equal(
+      detectImageType(ascii("<html><script>alert(1)</script>")),
+      null,
+    );
   });
 
   test("should reject PDFs, GIFs, empty buffers and missing input", () => {
