@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import { ServiceUnavailableError } from "../../../utility/errors/errors.js";
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
@@ -14,11 +14,11 @@ const GEMINI_TEXT_TIMEOUT_MS = 20000;
 const GEMINI_TEXT_ATTEMPTS = 2;
 const RETRYABLE_STATUS = [429, 500, 502, 503, 504];
 
-const genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
-const textModel = genAI.getGenerativeModel(
-  { model: GEMINI_TEXT_MODEL },
-  { timeout: GEMINI_TEXT_TIMEOUT_MS },
-);
+// Same SDK as vector.service.js, so the project depends on one Gemini client.
+const ai = new GoogleGenAI({
+  apiKey: GEMINI_API_KEY,
+  httpOptions: { timeout: GEMINI_TEXT_TIMEOUT_MS },
+});
 
 
 const MAX_JUNK_CHARS = 40;
@@ -90,11 +90,12 @@ async function fetchGeminiJson(userPrompt) {
   for (let attempt = 1; ; attempt += 1) {
     try {
       // Temperature stays at the default: Google advises this for Gemini 3.
-      const result = await textModel.generateContent({
+      const result = await ai.models.generateContent({
+        model: GEMINI_TEXT_MODEL,
         contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-        generationConfig: { responseMimeType: "application/json" },
+        config: { responseMimeType: "application/json" },
       });
-      const parsed = parseJsonObject(result?.response?.text?.());
+      const parsed = parseJsonObject(result?.text);
       if (parsed || attempt >= GEMINI_TEXT_ATTEMPTS) return parsed;
     } catch (error) {
       // No status means a timeout or a network problem.
