@@ -8,8 +8,16 @@ import { chatRouter } from "./api/chat/routes/chat.routes.js";
 import { roomRouter } from "./api/room/routes/room.routes.js";
 import { profileRouter } from "./api/profile/routes/profile.routes.js";
 import { tagRouter } from "./api/tag/routes/tag.routes.js";
+import { createHealthRouter } from "./api/health/health.js";
+import { safeExecute } from "../schema/db.config.js";
 
 export const mainRouter = express.Router();
+
+// Used by uptime monitors and by people checking a deploy. No auth, no secrets.
+mainRouter.use(
+  "/health",
+  createHealthRouter({ checkDatabase: () => safeExecute("SELECT 1") }),
+);
 
 mainRouter.use("/auth", authRouter);
 mainRouter.use("/questions", questionRouter);

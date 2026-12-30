@@ -41,6 +41,9 @@ Profile photos are stored in MySQL, so they survive server restarts.
 
 ### Production notes
 
+`GET /api/health` returns `{ status, database, uptime_s, timestamp }` with 200 when
+the database answers and 503 when it does not. Point an uptime monitor at it.
+
 The backend runs on Render's free tier, which sleeps after 15 minutes
 without visitors; the first request after that can take up to 50 seconds.
 A paid instance, or a small VM with a process manager, removes the cold
