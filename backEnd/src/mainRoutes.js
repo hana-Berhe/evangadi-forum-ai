@@ -16,7 +16,7 @@ export const mainRouter = express.Router();
 // Used by uptime monitors and by people checking a deploy. No auth, no secrets.
 mainRouter.use(
   "/health",
-  createHealthRouter({ checkDatabase: () => safeExecute("SELECT 1") }),
+  createHealthRouter({ checkDatabase: () => safeExecute("SELECT 1", []) }),
 );
 
 mainRouter.use("/auth", authRouter);
